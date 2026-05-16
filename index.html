@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遗传算法可视化 - TSP旅行商问题</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧬 遗传算法可视化工具</h1>
+            <p>TSP旅行商问题求解器</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="left-panel">
+                <div class="panel-card">
+                    <h3>⚙️ 参数控制</h3>
+                    
+                    <div class="control-group">
+                        <label>种群大小: <span id="populationValue">100</span></label>
+                        <input type="range" id="populationSize" min="50" max="500" value="100" step="10">
+                    </div>
+
+                    <div class="control-group">
+                        <label>变异率: <span id="mutationValue">0.10</span></label>
+                        <input type="range" id="mutationRate" min="0.01" max="0.5" value="0.1" step="0.01">
+                    </div>
+
+                    <div class="control-group">
+                        <label>交叉率: <span id="crossoverValue">0.80</span></label>
+                        <input type="range" id="crossoverRate" min="0.5" max="1" value="0.8" step="0.01">
+                    </div>
+
+                    <div class="control-group">
+                        <label>最大代数: <span id="generationValue">1000</span></label>
+                        <input type="range" id="maxGenerations" min="100" max="5000" value="1000" step="100">
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3>🎮 控制按钮</h3>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">▶ 开始</button>
+                        <button id="pauseBtn" class="btn btn-warning" disabled>⏸ 暂停</button>
+                        <button id="resetBtn" class="btn btn-info">🔄 重置</button>
+                        <button id="clearBtn" class="btn btn-danger">🗑️ 清除城市</button>
+                        <button id="greedyBtn" class="btn btn-success">💡 运行贪心算法</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3>💡 使用说明</h3>
+                    <ul class="instructions">
+                        <li>在画布上点击添加城市（最多30个）</li>
+                        <li>调整算法参数（可选）</li>
+                        <li>点击"开始"运行遗传算法</li>
+                        <li>点击"运行贪心算法"进行对比</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="center-panel">
+                <div class="canvas-container">
+                    <canvas id="tspCanvas" width="700" height="500"></canvas>
+                    <div class="canvas-overlay">
+                        <span id="cityCount">城市数量: 0 / 30</span>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="right-panel">
+                <div class="panel-card">
+                    <h3>📊 统计信息</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">当前代数</span>
+                            <span class="stat-value" id="currentGen">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">最优距离</span>
+                            <span class="stat-value" id="bestDistance">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">平均适应度</span>
+                            <span class="stat-value" id="avgFitness">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">运行时间</span>
+                            <span class="stat-value" id="runTime">0ms</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">贪心距离</span>
+                            <span class="stat-value" id="greedyDistance">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3>📈 进化曲线</h3>
+                    <canvas id="chartCanvas" width="350" height="250"></canvas>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-color ga-color"></span> 遗传算法</span>
+                        <span class="legend-item"><span class="legend-color greedy-color"></span> 贪心算法</span>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3>🎨 图例</h3>
+                    <div class="legend-list">
+                        <div class="legend-item-full">
+                            <span class="legend-dot city-dot"></span>
+                            <span>城市</span>
+                        </div>
+                        <div class="legend-item-full">
+                            <span class="legend-line ga-line"></span>
+                            <span>遗传算法路径</span>
+                        </div>
+                        <div class="legend-item-full">
+                            <span class="legend-line greedy-line"></span>
+                            <span>贪心算法路径</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="js/ga.js"></script>
+    <script src="js/greedy.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
